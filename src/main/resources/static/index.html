@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinCore • Banking sandbox</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#104f47" />
+            <path
+              fill="#bdfa93"
+              d="M8 9h21l-4 5H8zm0 8h15l-4 5H8zm0 8h8l-4 5H8z"
+            /></svg
+          >FinCore</strong
+        ><span class="tag">SANDBOX</span
+        ><a href="/swagger-ui.html" target="_blank">API docs ↗</a
+        ><button class="soft" id="logout" hidden>Sign out</button>
+      </nav>
+    </header>
+    <main>
+      <section id="welcome">
+        <div>
+          <small>FINCORE &nbsp; / &nbsp; DIGITAL BANKING</small>
+          <h1>Follow the money.</h1>
+          <p>
+            Move fictional rupees between accounts and inspect every debit and
+            credit in a double-entry ledger.
+          </p>
+          <button id="demo">Explore a demo account &nbsp; →</button>
+          <p class="note">
+            Creates a temporary login with two funded accounts. Records stay in
+            this local database.
+          </p>
+        </div>
+        <form id="auth" class="panel">
+          <h2>Access your workspace</h2>
+          <label
+            >Email<input
+              type="email"
+              required
+              id="email"
+              autocomplete="username"
+              placeholder="you@example.org" /></label
+          ><label
+            >Password<input
+              id="password"
+              type="password"
+              required
+              minlength="10"
+              maxlength="72"
+              autocomplete="current-password"
+              placeholder="At least 10 characters"
+          /></label>
+          <div class="row">
+            <button value="login">Sign in</button
+            ><button class="soft" value="register">Register</button>
+          </div>
+        </form>
+      </section>
+      <section id="bank" hidden>
+        <div class="row title">
+          <div>
+            <small>WORKSPACE &nbsp; / &nbsp; ACCOUNTS</small>
+            <h1>Overview</h1>
+          </div>
+          <button class="soft" id="new">＋ New account</button>
+        </div>
+        <div class="grid">
+          <div>
+            <article class="hero">
+              <svg
+                id="waves"
+                viewBox="0 0 640 240"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              ></svg>
+              <div class="row">
+                <select aria-label="Active account" id="account"></select
+                ><span id="status"></span>
+              </div>
+              <div class="amount" id="balance"></div>
+              <div id="number"></div>
+              <div class="row">
+                <button id="copy">Copy ID</button><button id="freeze"></button>
+              </div>
+            </article>
+          </div>
+          <form class="panel" id="payment">
+            <h2>Move money</h2>
+            <div id="tabs">
+              <button type="button" class="selected">Transfer</button
+              ><button type="button">Deposit</button
+              ><button type="button">Withdraw</button>
+            </div>
+            <label id="target">Recipient<select id="recipient"></select></label>
+            <input
+              id="external"
+              placeholder="Recipient account UUID"
+              aria-label="Recipient account UUID"
+              hidden
+            />
+            <label
+              >Amount in INR<input
+                id="amount"
+                inputmode="decimal"
+                required
+                pattern="[0-9]+([.][0-9]{1,2})?"
+                placeholder="0.00"
+            /></label>
+            <button id="send">Transfer funds →</button>
+          </form>
+          <section class="panel activity">
+            <div class="row">
+              <h2>Recent activity</h2>
+              <button class="soft" id="refresh">Refresh ↻</button>
+            </div>
+            <div id="items"></div>
+          </section>
+        </div>
+      </section>
+      <footer>
+        Fictional funds only <span>INR · Double-entry ledger</span>
+      </footer>
+    </main>
+    <dialog id="details">
+      <h2>Payment receipt</h2>
+      <pre id="receipt"></pre>
+      <button onclick="this.parentElement.close()">Close</button>
+    </dialog>
+    <div id="message" role="status" hidden></div>
+  </body>
+</html>

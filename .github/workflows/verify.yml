@@ -1,0 +1,33 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: fincore_test
+          POSTGRES_USER: fincore
+          POSTGRES_PASSWORD: ephemeral_ci_password
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U fincore" --health-interval 3s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: FINCORE_SECRET=$(openssl rand -hex 40) ./mvnw -B -ntp clean verify
+        env:
+          PGDATABASE: fincore_test
+          PGUSER: fincore
+          PGPASSWORD: ephemeral_ci_password
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: target/site/jacoco
