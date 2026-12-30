@@ -31,3 +31,22 @@ jobs:
         with:
           name: coverage
           path: target/site/jacoco
+  events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROFILES: events
+      STREAM_EVENTS: "true"
+      CACHE_RECEIPTS: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate temporary secrets
+        run: |
+          echo "PGPASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          echo "FINCORE_SECRET=$(openssl rand -hex 40)" >> "$GITHUB_ENV"
+      - run: docker compose up -d --build
+      - run: bench/events.sh
+      - if: failure()
+        run: docker compose logs --tail=80 app broker
+      - if: always()
+        run: docker compose down
