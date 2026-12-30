@@ -1,0 +1,1 @@
+{"payments" : 103224, "entries" : 206448, "unbalanced" : 0, "balance_mismatches" : 0, "net_paise" : 0, "duplicate_keys" : 0, "pending_events" : 42899, "notices" : 120626, "fsync" : "on", "synchronous_commit" : "on"}

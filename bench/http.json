@@ -1,0 +1,26 @@
+{
+  "clients": 24,
+  "warmup": {
+    "attempts": 2400,
+    "success": 2400,
+    "errors": {},
+    "seconds": 1.7039,
+    "success_per_sec": 1408.53,
+    "p50_ms": 7.345,
+    "p95_ms": 56.646,
+    "p99_ms": 116.951,
+    "p100_ms": 251.399
+  },
+  "measured": {
+    "attempts": 100800,
+    "success": 100800,
+    "errors": {},
+    "seconds": 37.0102,
+    "success_per_sec": 2723.58,
+    "p50_ms": 4.599,
+    "p95_ms": 24.043,
+    "p99_ms": 77.404,
+    "p100_ms": 309.678
+  },
+  "wrong_final_balances": 0
+}
